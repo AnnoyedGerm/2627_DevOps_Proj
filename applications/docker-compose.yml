@@ -8,6 +8,16 @@ services:
     networks:
       - proxy
 
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    restart: unless-stopped
+    volumes:
+      - ./jellyfin/config:/config
+      - ./jellyfin/cache:/cache
+      - /mnt/hdd/media:/media:ro
+    networks:
+      - proxy
+
 networks:
   proxy:
     external: true

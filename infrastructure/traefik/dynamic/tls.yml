@@ -9,5 +9,6 @@ tls:
             - "auth.nexovault.cc"
             - "admin.nexovault.cc"
             - "info.nexovault.cc"
+            - "media.nexovault.cc"
 
 

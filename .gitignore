@@ -14,3 +14,8 @@ applications/website/frontend/node_modules/
 applications/website/frontend/dist/
 applications/website/frontend/.angular/
 applications/website/frontend/.env
+
+applications/jellyfin/config/
+applications/jellyfin/cache/
+
+infrastructure/authelia/config/oidc-private.pem

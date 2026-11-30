@@ -1,0 +1,43 @@
+http:
+  routers:
+    jellyfin:
+      rule: "Host(`media.nexovault.cc`)"
+      entrypoints:
+        - websecure
+        - adminsecure
+      service: jellyfin
+      tls: {}
+
+    jellyfin-redirect:
+      rule: "Host(`media.nexovault.cc`) && Path(`/`) && Method(`GET`)"
+      entryPoints:
+        - websecure
+        - adminsecure
+      priority: 100
+      middlewares:
+        - jellyfin-sso-redirect
+      service: jellyfin
+      tls: {}
+
+    jellyfin-block-local-auth:
+      rule: "Host(`media.nexovault.cc`) && PathRegexp(`(?i)^/(emby/)?Users/AuthenticateByName/?$`)"
+      entryPoints:
+        - websecure
+      priority: 200
+      service: noop@internal
+      tls: {}
+
+
+  middlewares:
+    jellyfin-sso-redirect:
+      redirectRegex:
+        regex: '^https://media\.nexovault\.cc/$'
+        replacement: "https://media.nexovault.cc/sso/OID/start/authelia"
+        permanent: false
+
+  services:
+    jellyfin:
+      loadBalancer:
+        servers:
+          - url: "http://jellyfin:8096"
+          
