@@ -1,0 +1,23 @@
+http:
+  routers:
+    netdata:
+      rule: "Host(`admin.nexovault.cc`) && PathPrefix(`/stats/`)"
+      entryPoints:
+        - adminsecure
+      service: netdata
+      middlewares:
+        - authelia-forward-auth
+        - netdata-strip
+      tls: {}
+
+  middlewares:
+    netdata-strip:
+      stripPrefix:
+        prefixes:
+          - /stats
+
+  services:
+    netdata:
+      loadBalancer:
+        servers:
+          - url: "http://netdata:19999"

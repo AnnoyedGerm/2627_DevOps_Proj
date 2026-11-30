@@ -40,6 +40,28 @@ services:
     networks:
       - proxy
 
+  netdata:
+    image: netdata/netdata:stable
+    hostname: srvproj
+    restart: unless-stopped
+    init: true
+    environment:
+      DISABLE_TELEMETRY: "1"
+    volumes:
+      - netdata-config:/etc/netdata
+      - netdata-lib:/var/lib/netdata
+      - netdata-cache:/var/cache/netdata
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /etc/os-release:/host/etc/os-release:ro
+    networks:
+      - proxy
+
 networks:
   proxy:
     name: proxy
+
+volumes:
+  netdata-config:
+  netdata-lib:
+  netdata-cache:
