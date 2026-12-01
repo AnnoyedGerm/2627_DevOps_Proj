@@ -1,7 +1,7 @@
 services:
   website:
     build:
-      context: ./website
+      context: ./website/frontend
       dockerfile: Dockerfile
       network: host #uses the host(=server network) network during the build
     restart: unless-stopped
