@@ -14,10 +14,57 @@ services:
     volumes:
       - ./jellyfin/config:/config
       - ./jellyfin/cache:/cache
-      - /mnt/hdd/media:/media:ro
+      - /mnt/hdd/media/shared/libraries:/media:ro
+      - /mnt/hdd/media/shared/Assets/custom:/jellyfin/jellyfin-web/assets/custom:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
     networks:
       - proxy
 
+  filex:
+    image: ghcr.io/brf-tech/filex:latest
+    container_name: filex
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5212:5212"
+    environment:
+      FILEX_DEFAULT_STORAGE_DRIVER: local
+      FILEX_DEFAULT_STORAGE_PATH: /srv/files
+      FILEX_AUTH_DRIVERS: local,oidc
+      FILEX_PUBLIC_URL: https://media.nexovault.cc/filex
+      FILEX_BASE_PATH: /filex
+      FILEX_OIDC_ISSUER: https://auth.nexovault.cc
+      FILEX_OIDC_CLIENT_ID: filex
+      FILEX_OIDC_CLIENT_SECRET: ${FILEX_OIDC_SECRET}
+      FILEX_SECRET_KEY: ${FILEX_SECRET_KEY}
+      FILEX_OIDC_AUTO_REDIRECT: "true"
+      FILEX_OIDC_ROLE_CLAIM: groups
+      FILEX_OIDC_EXTRA_SCOPES: "email profile groups"
+      FILEX_OIDC_ADMIN_GROUP: admins
+    volumes:
+      - ./filex/docker-data:/data
+      - /mnt/hdd/media:/srv/files
+    networks:
+      - proxy
+
+  filex-provisioner:
+    build:
+      context: ./filex/file-provisioner
+      network: host
+    container_name: filex-provisioner
+    restart: unless-stopped
+    environment:
+      FILEX_URL: http://filex:5212/filex
+      FILEX_TOKEN: ${FILEX_PROVISIONER_TOKEN}
+    depends_on:
+      - filex
+    networks:
+      - proxy
 networks:
   proxy:
     external: true

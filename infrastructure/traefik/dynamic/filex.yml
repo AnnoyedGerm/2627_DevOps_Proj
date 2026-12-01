@@ -1,0 +1,15 @@
+http:
+  routers:
+    filex:
+      rule: "Host(`media.nexovault.cc`) && (Path(`/filex`) || PathPrefix(`/filex/`))"
+      entryPoints:
+        - websecure
+      service: filex
+      priority: 100
+      tls: {}
+
+  services:
+    filex:
+      loadBalancer:
+        servers:
+          - url: "http://filex:5212"

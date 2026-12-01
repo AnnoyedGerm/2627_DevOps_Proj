@@ -1,0 +1,22 @@
+http:
+  routers:
+    lldap:
+      rule: "Host(`admin.nexovault.cc`) && (!PathPrefix(`/dashboard`)) && (!PathPrefix(`/stats`))"
+      priority: 1
+      entryPoints:
+        - adminsecure
+      service: lldap
+      tls: {}
+
+    lldap-api:
+      rule: "Host(`admin.nexovault.cc`) && Path(`/api/graphql`)"
+      priority: 200
+      entrypoints:
+        - adminsecure
+      service: lldap
+      tls: {}
+  services:
+    lldap:
+      loadBalancer:
+        servers:
+          - url: "http://lldap:17170"

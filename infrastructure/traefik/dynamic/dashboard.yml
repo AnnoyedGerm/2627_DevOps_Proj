@@ -2,6 +2,7 @@ http:
   routers:
     traefik-dashboard:
       rule: "Host(`admin.nexovault.cc`) && (PathPrefix(`/api`) || PathPrefix(`/dashboard`))"
+      priority: 100
       service: "api@internal"
       entryPoints:
         - adminsecure

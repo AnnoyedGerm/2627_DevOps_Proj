@@ -25,8 +25,10 @@ services:
       AUTHELIA_SESSION_SECRET_FILE: /secrets/session_secret
       AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET_FILE: /secrets/jwt_secret
       AUTHELIA_IDENTITY_PROVIDERS_OIDC_HMAC_SECRET: ${AUTHELIA_IDENTITY_PROVIDERS_OIDC_HMAC_SECRET}
+      AUTHELIA_AUTHENTICATION_BACKEND_LDAP_PASSWORD: ${AUTHELIA_LDAP_PASSWORD}
       X_AUTHELIA_CONFIG_FILTERS: template
       JELLYFIN_OIDC_CLIENT_SECRET_HASH: ${JELLYFIN_OIDC_CLIENT_SECRET_HASH}
+      FILEX_OIDC_CLIENT_SECRET_HASH: ${FILEX_OIDC_CLIENT_SECRET_HASH}
     volumes:
       - ./authelia/config:/config
       - ./authelia/data:/data
@@ -60,11 +62,42 @@ services:
     networks:
       - proxy
 
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - database
+
+  lldap:
+    image: lldap/lldap:stable
+    restart: unless-stopped
+    environment:
+      LLDAP_JWT_SECRET: ${LLDAP_JWT_SECRET}
+      LLDAP_KEY_SEED: ${LLDAP_KEY_SEED}
+      LLDAP_LDAP_BASE_DN: dc=nexovault,dc=cc
+      LLDAP_DATABASE_URL: "postgres://lldap:${LLDAP_DB_PASSWORD}@postgres:5432/lldap"
+    volumes:
+      - lldap-data:/data
+    networks:
+      - proxy
+      - database
+    depends_on:
+      - postgres
+
 networks:
   proxy:
     name: proxy
+  database:
+    internal: true
 
 volumes:
   netdata-config:
   netdata-lib:
   netdata-cache:
+  postgres-data:
+  lldap-data:

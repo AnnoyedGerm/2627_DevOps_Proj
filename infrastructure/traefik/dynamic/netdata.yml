@@ -2,6 +2,7 @@ http:
   routers:
     netdata:
       rule: "Host(`admin.nexovault.cc`) && PathPrefix(`/stats/`)"
+      priority: 100
       entryPoints:
         - adminsecure
       service: netdata

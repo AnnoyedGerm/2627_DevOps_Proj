@@ -18,4 +18,6 @@ applications/website/frontend/.env
 applications/jellyfin/config/
 applications/jellyfin/cache/
 
+applications/**/docker-data
+
 infrastructure/authelia/config/oidc-private.pem

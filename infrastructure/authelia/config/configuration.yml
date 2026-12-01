@@ -6,11 +6,22 @@ log:
   level: info
 
 authentication_backend:
-  file:
-    path: /config/users.yml
+  password_reset:
+    disable: true
+  ldap:
+    implementation: lldap
+    address: ldap://lldap:3890
+    base_dn: dc=nexovault,dc=cc
+    user: uid=authelia,ou=people,dc=nexovault,dc=cc
 
 identity_providers:
   oidc:
+    claims_policies:
+      filex:
+        id_token:
+          - email
+          - email_verified
+          - groups
     jwks:
       - key: {{ secret "/config/oidc-private.pem" | mindent 10 "|" | msquote }}
         algorithm: RS256
@@ -21,10 +32,12 @@ identity_providers:
         client_secret: '{{ env "JELLYFIN_OIDC_CLIENT_SECRET_HASH" }}'
         public: false
         authorization_policy: two_factor
+        consent_mode: pre-configured
+        pre_configured_consent_duration: 3650d
         require_pkce: true
         pkce_challenge_method: S256
         redirect_uris:
-          - https://media.nexovault.cc/sso/OID/redirect/authelia
+          - https://media.nexovault.cc/watch/sso/OID/redirect/authelia
         scopes:
           - openid
           - profile
@@ -34,6 +47,26 @@ identity_providers:
         grant_types:
           - authorization_code
         token_endpoint_auth_method: client_secret_post
+      - client_id: filex
+        client_name: filex
+        client_secret: '{{ env "FILEX_OIDC_CLIENT_SECRET_HASH" }}'
+        public: false
+        authorization_policy: two_factor
+        consent_mode: pre-configured
+        pre_configured_consent_duration: 3650d
+        redirect_uris:
+          - https://media.nexovault.cc/filex/api/auth/oidc/callback
+        scopes:
+          - openid
+          - profile
+          - email
+          - groups
+        grant_types:
+          - authorization_code
+        response_types:
+          - code
+        token_endpoint_auth_method: client_secret_basic
+        claims_policy: filex
 
 access_control:
   default_policy: deny

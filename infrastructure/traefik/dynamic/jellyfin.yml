@@ -1,7 +1,7 @@
 http:
   routers:
     jellyfin:
-      rule: "Host(`media.nexovault.cc`)"
+      rule: "Host(`media.nexovault.cc`) && (Path(`/watch`) || PathPrefix(`/watch/`))"
       entrypoints:
         - websecure
         - adminsecure
@@ -9,7 +9,7 @@ http:
       tls: {}
 
     jellyfin-redirect:
-      rule: "Host(`media.nexovault.cc`) && Path(`/`) && Method(`GET`)"
+      rule: "Host(`media.nexovault.cc`) && (Path(`/watch`) || Path(`/watch/`)) && Method(`GET`)"
       entryPoints:
         - websecure
         - adminsecure
@@ -20,7 +20,7 @@ http:
       tls: {}
 
     jellyfin-block-local-auth:
-      rule: "Host(`media.nexovault.cc`) && PathRegexp(`(?i)^/(emby/)?Users/AuthenticateByName/?$`)"
+      rule: "Host(`media.nexovault.cc`) && PathRegexp(`(?i)^/watch/(emby/)?Users/AuthenticateByName/?$`)"
       entryPoints:
         - websecure
       priority: 200
@@ -31,8 +31,8 @@ http:
   middlewares:
     jellyfin-sso-redirect:
       redirectRegex:
-        regex: '^https://media\.nexovault\.cc/$'
-        replacement: "https://media.nexovault.cc/sso/OID/start/authelia"
+        regex: '^https://media\.nexovault\.cc/watch$'
+        replacement: "https://media.nexovault.cc/watch/sso/OID/start/authelia"
         permanent: false
 
   services:
@@ -40,4 +40,3 @@ http:
       loadBalancer:
         servers:
           - url: "http://jellyfin:8096"
-          
