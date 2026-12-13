@@ -1,4 +1,3 @@
-
 <nav class="navbar">
     <div class="navbar-left">
         <a routerLink="/" class="navbar-title">
@@ -9,7 +8,7 @@
     <div class="navbar-actions">
         @if (!loading()) {
             @if (user(); as currentUser) {
-                <div class="profile-container">
+                <a href="https://auth.nexovault.cc/settings" class="profile-container">
                     @if (currentUser.avatarUrl) {
                         <img
                             class="profile-avatar"
@@ -26,9 +25,9 @@
                     <span class="profile-name">
                         {{ currentUser.displayName ?? currentUser.username }}
                     </span>
-                </div>
+                </a>
             } @else {
-                <a href="https://auth.nexovault.cc" class="sign-in">
+                <a href="https://auth.nexovault.cc/?rd=https://info.nexovault.cc" class="sign-in">
                     Sign in
                 </a>
             }
