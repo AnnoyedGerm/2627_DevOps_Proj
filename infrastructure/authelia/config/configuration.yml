@@ -82,11 +82,14 @@ access_control:
       policy: one_factor
 
     - domain: info.nexovault.cc
-      resources:
-        - ^/api/docs([/?].*)?$
-        - '^/api/auth/(me|avatar)$'
+#      resources:
+#        - ^/api/docs([/?].*)?$
       policy: one_factor
 
+#    - domain: info.nexovaul.cc
+#      resources:
+#        - ^/api/auth/(me|avatar)$
+#      policy: bypass
 session:
   cookies:
     - domain: nexovault.cc

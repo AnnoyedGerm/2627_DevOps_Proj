@@ -24,6 +24,7 @@ export class Navbar implements OnInit {
         credentials: 'include',
         cache: 'no-store',
       });
+	console.log('Auth response:', response.status, response.type, response.url);
 
       if (!response.ok) {
         throw new Error('Authentication request failed');
