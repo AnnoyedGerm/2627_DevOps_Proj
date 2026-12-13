@@ -13,12 +13,13 @@ services:
     build:
       context: ./website/backend
       dockerfile: Dockerfile
+      network: host
     restart: unless-stopped
     environment:
       NODE_ENV: production
       PORT: 3000
     volumes:
-      - ../../documentation:/documentation:ro
+      - /mnt/hdd/media/documentation:/documentation:ro
     networks:
       - proxy
 

@@ -76,7 +76,7 @@ access_control:
 
     - domain: info.nexovault.cc
       resources:
-        - '^/api/docs/.*$'
+        - ^/api/docs([/?].*)?$
       policy: one_factor
 
 session:

@@ -174,6 +174,23 @@ export class DocsService {
         let response: Response;
 
         try {
+	    console.log('[DocsService] Auth context:', {
+    method: context.method,
+    uri: context.uri,
+    hasCookie: !!context.cookie
+});
+console.log('[DocsService] Cookie names:',
+    context.cookie
+        ?.split(';')
+        .map(cookie => cookie.trim().split('=')[0])
+);
+const sessionCookie = context.cookie
+    .split(';')
+    .find(cookie => cookie.trim().startsWith('authelia_session='));
+
+console.log('[DocsService] Session cookie present:', !!sessionCookie);
+console.log('[DocsService] Session cookie length:', sessionCookie?.length ?? 0);
+
             response = await fetch(endpoint, {
                 method: 'GET',
                 headers: {
@@ -186,6 +203,8 @@ export class DocsService {
                 redirect: 'manual',
                 signal: AbortSignal.timeout(5000)
             });
+	    console.log('[DocsService] Authelia status:', response.status);
+	    console.log('[DocsService] Authelia body:', await response.clone().text());
         } catch (error) {
             console.error('[DocsService] Authelia request failed', error)
 

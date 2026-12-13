@@ -7,8 +7,8 @@ http:
       service: backend-api
       tls: {}
 
-services:
-  backend-api:
-    loadBalancer:
-      servers:
-        - url: http://backend:3000
+  services:
+    backend-api:
+      loadBalancer:
+        servers:
+          - url: http://backend:3000
