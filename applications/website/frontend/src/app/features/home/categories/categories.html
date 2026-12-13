@@ -1,0 +1,13 @@
+<section class="categories">
+    <div class="category-list">
+        @for (category of docs.categories.value(); track category.id){
+        <a class="category-item" (click)="layout.openCategory(category.id)" [routerLink]="['/docs',category.slug]" [routerLinkActive]="">
+            <h3> {{ category.title }} </h3>
+            <p> {{ category.description }} </p>
+            <span class="document-count">
+              {{ docs.getDocumentsByCategory(category.id).length }} documenten
+            </span>
+        </a>
+        }
+    </div>
+</section>

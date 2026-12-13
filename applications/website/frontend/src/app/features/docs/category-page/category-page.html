@@ -1,0 +1,29 @@
+<a class="back-link" routerLink="/docs">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 12H5 M12 19l-7-7 7-7"/>
+    </svg>
+    Terug
+</a>
+
+@if (docs.category.value(); as cat){
+  <h1>{{ cat.title }}</h1>
+  <p>{{ cat.description }}</p>
+} @else if (docs.isLoading()) {
+  <p>Laden...</p>
+}@else {
+  <p>categorie niet gevonden!</p>
+}
+<section class="documents">
+    <h2>Documenten</h2>
+
+    <div class="document-list">
+        @for(document of docs.filteredDocuments(); track document.id){
+        <a (click)="layout.openCategory(document.categoryId)" [routerLink]="['/docs', category(), document.slug]" [routerLinkActive]="" >
+          <article class="document-item">
+            <h3>{{document.title}}</h3>
+            <p>{{document.description}}</p>
+          </article>
+        </a>
+        }
+    </div>
+</section>

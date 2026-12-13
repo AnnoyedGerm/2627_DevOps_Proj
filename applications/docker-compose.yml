@@ -8,6 +8,20 @@ services:
     networks:
       - proxy
 
+
+  backend:
+    build:
+      context: ./website/backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    volumes:
+      - ../../documentation:/documentation:ro
+    networks:
+      - proxy
+
   jellyfin:
     image: jellyfin/jellyfin:latest
     restart: unless-stopped
@@ -68,4 +82,3 @@ services:
 networks:
   proxy:
     external: true
-

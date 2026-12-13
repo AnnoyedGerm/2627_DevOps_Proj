@@ -1,0 +1,128 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    padding: 1rem 1.5rem;
+
+    background-color: var(--app-surface);
+    border-bottom: 1px solid var(--app-border);
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--app-primary);
+    text-decoration: none;
+}
+
+.sidebar-toggle,
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.5rem;
+    border-radius: var(--radius-button);
+
+    color: var(--app-text);
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+
+.theme-toggle {
+    margin-left: auto;
+    border: 1px solid var(--app-border);
+}
+
+.sidebar-toggle:hover,
+.theme-toggle:hover {
+    background-color: var(--app-nav-active);
+}
+
+.theme-toggle {
+    border: 1px solid var(--app-border);
+}
+
+.navbar-icon {
+    width: 24px;
+    height: 24px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.moon-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 0.5px currentColor );
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20height%3D%22800px%22%20width%3D%22800px%22%20version%3D%221.1%22%20id%3D%22Capa_1%22%20viewBox%3D%220%200%2047.539%2047.539%22%20xml%3Aspace%3D%22preserve%22%3E%0A%3Cg%3E%0A%09%3Cg%3E%0A%09%09%3Cpath%20style%3D%22fill%3A%23010002%3B%22%20d%3D%22M24.997%2C47.511C11.214%2C47.511%2C0%2C36.298%2C0%2C22.515C0%2C12.969%2C5.314%2C4.392%2C13.869%2C0.132%20%20%20%20c0.385-0.191%2C0.848-0.117%2C1.151%2C0.186s0.381%2C0.766%2C0.192%2C1.15C13.651%2C4.64%2C12.86%2C8.05%2C12.86%2C11.601%20%20%20%20c0%2C12.681%2C10.316%2C22.997%2C22.997%2C22.997c3.59%2C0%2C7.033-0.809%2C10.236-2.403c0.386-0.191%2C0.848-0.117%2C1.151%2C0.186%20%20%20%20c0.304%2C0.303%2C0.381%2C0.766%2C0.192%2C1.15C43.196%2C42.153%2C34.597%2C47.511%2C24.997%2C47.511z%20M12.248%2C3.372C5.862%2C7.608%2C2%2C14.709%2C2%2C22.515%20%20%20%20c0%2C12.68%2C10.316%2C22.996%2C22.997%2C22.996c7.854%2C0%2C14.981-3.898%2C19.207-10.343c-2.668%2C0.95-5.464%2C1.43-8.346%2C1.43%20%20%20%20c-13.783%2C0-24.997-11.214-24.997-24.997C10.861%2C8.761%2C11.327%2C6.005%2C12.248%2C3.372z%22%2F%3E%0A%09%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E");
+}
+
+
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.profile-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+
+    background-color: var(--app-nav-active);
+    border: 1px solid var(--app-border);
+    color: var(--app-text);
+}
+
+.profile-placeholder svg {
+    width: 23px;
+    height: 23px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sign-in {
+    color: var(--app-text);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-button);
+    transition: background-color 150ms ease;
+}
+
+.sign-in:hover {
+    background-color: var(--app-nav-active);
+}
+
+.profile-container {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.profile-name {
+    color: var(--app-text);
+    font-weight: 500;
+}

@@ -1,0 +1,46 @@
+<nav class="navbar">
+    <div class="navbar-left">
+        <a routerLink="/" class="navbar-title">
+            NexoDocs
+        </a>
+    </div>
+
+    <div class="navbar-actions">
+        @if (!loading()) {
+          @if (username()) {
+          <div class="profile-container">
+                <span class="profile-name">{{ username() }}</span>
+
+                <div class="profile-placeholder"
+                     aria-label="User profile">
+                    <!-- Profielfoto komt later -->
+                </div>
+            </div>
+          } @else {
+            <a href="https://auth.nexovault.cc" class="sign-in">Sign in</a>
+          }
+        }
+        <button
+            type="button"
+            class="theme-toggle"
+            (click)="theme.toggleTheme()"
+            aria-label="Toggle theme">
+
+            @if (theme.darkMode()) {
+                <svg class="navbar-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2 M12 20v2
+                             M2 12h2 M20 12h2
+                             M4.93 4.93l1.42 1.42
+                             M17.65 17.65l1.42 1.42
+                             M4.93 19.07l1.42-1.42
+                             M17.65 6.35l1.42-1.42"/>
+                </svg>
+            } @else {
+            <span class="moon-icon" aria-hidden="true"></span>
+            }
+
+        </button>
+    </div>
+
+</nav>

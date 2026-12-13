@@ -26,7 +26,21 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "node_modules/prismjs/themes/prism-okaidia.css",
+              "node_modules/prismjs/plugins/toolbar/prism-toolbar.css"
+            ],
+            "scripts": [
+                "node_modules/prismjs/prism.js",
+                "node_modules/prismjs/components/prism-bash.min.js",
+                "node_modules/prismjs/components/prism-yaml.min.js",
+                "node_modules/prismjs/components/prism-json.min.js",
+                "node_modules/prismjs/components/prism-typescript.min.js",
+                "node_modules/prismjs/components/prism-python.min.js",
+                "node_modules/prismjs/components/prism-docker.min.js",
+                "node_modules/prismjs/plugins/toolbar/prism-toolbar.min.js",
+                "node_modules/prismjs/plugins/show-language/prism-show-language.min.js",
+                "node_modules/prismjs/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"
             ]
           },
           "configurations": {

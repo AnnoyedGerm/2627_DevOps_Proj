@@ -74,6 +74,11 @@ access_control:
     - domain: admin.nexovault.cc
       policy: one_factor
 
+    - domain: info.nexovault.cc
+      resources:
+        - '^/api/docs/.*$'
+      policy: one_factor
+
 session:
   cookies:
     - domain: nexovault.cc
@@ -89,5 +94,3 @@ notifier:
 
 ############################ CUSTOMISATION ############################
 theme: dark
-
-

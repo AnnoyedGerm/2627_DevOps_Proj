@@ -1,0 +1,24 @@
+<a class="back-link" routerLink="/blog">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 12H5 M12 19l-7-7 7-7"/>
+    </svg>
+    Terug
+</a>
+
+@if (selectedPost(); as post) {
+    <header class="post-header">
+        <span class="post-date">{{ post.publishedAt | date:'d MMMM yyyy' }}</span>
+        <h1>{{ post.title }}</h1>
+        <p>{{ post.description }}</p>
+    </header>
+
+    <markdown
+        class="prose max-w-none markdown-content"
+        data-prismjs-copy="Kopiëren"
+        data-prismjs-copy-success="Gekopieerd!"
+        data-prismjs-copy-error="Kopiëren mislukt"
+        [data]="post.content"
+    />
+} @else {
+    <p>Blogartikel niet gevonden.</p>
+}

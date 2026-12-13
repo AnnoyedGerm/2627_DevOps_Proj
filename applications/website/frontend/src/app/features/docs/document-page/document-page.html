@@ -1,0 +1,21 @@
+<a class="back-link" [routerLink]="['/docs', category()]">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 12H5 M12 19l-7-7 7-7"/>
+    </svg>
+    Terug
+</a>
+@if (docs.document.value(); as document){
+  <h1>{{document.title}}</h1>
+  <p>{{document.description}}</p>
+  <markdown
+      class="prose max-w-none markdown-content"
+      data-prismjs-copy="Kopiëren"
+      data-prismjs-copy-success="Gekopieerd!"
+      data-prismjs-copy-error="Kopiëren mislukt"
+      [data]="document.content"
+  />
+} @else if (docs.document.isLoading()) {
+  <p>Laden...</p>
+}@else{
+  <p>geen document met deze titel beschikbaar</p>
+}

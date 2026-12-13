@@ -1,0 +1,25 @@
+<div class="home">
+  <app-overview/>
+  <app-search-bar [(query)]="searchQuery"/>
+  @if (searchQuery().trim()) {
+      <section class="search-results">
+          <h2>Zoekresultaten</h2>
+          <p>{{ searchResults().length }} documenten gevonden</p>
+
+          @for (document of searchResults(); track document.id) {
+            <a (click)="layout.openCategory(document.categoryId)" [routerLink]="[path(document)]" [routerLinkActive]="">
+              <article class="search-result">
+                  <h3>{{ document.title }}</h3>
+                  <p>{{ document.description }}</p>
+              </article>
+              </a>
+          } @empty {
+            <article>
+              <p>Geen documenten gevonden.</p>
+            </article>
+          }
+
+      </section>
+  }
+  <app-categories/>
+</div>

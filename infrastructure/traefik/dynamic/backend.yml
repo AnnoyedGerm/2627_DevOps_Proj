@@ -1,0 +1,14 @@
+http:
+  routers:
+    backend-api:
+      rule: "Host(`info.nexovault.cc`) && PathPrefix(`/api`)"
+      entrypoints:
+        - websecure
+      service: backend-api
+      tls: {}
+
+services:
+  backend-api:
+    loadBalancer:
+      servers:
+        - url: http://backend:3000

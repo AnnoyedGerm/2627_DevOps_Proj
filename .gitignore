@@ -3,14 +3,12 @@
 /infrastructure/authelia/secrets/
 /infrastructure/authelia/data/
 /infrastructure/authelia/config/users.yml
-
+.zed
 .env
 **/.env
 
 /infrastructure/traefik/acme.json
 
-
-applications/website/frontend/node_modules/
 applications/website/frontend/dist/
 applications/website/frontend/.angular/
 applications/website/frontend/.env
@@ -21,3 +19,15 @@ applications/jellyfin/cache/
 applications/**/docker-data
 
 infrastructure/authelia/config/oidc-private.pem
+
+
+**/node_modules/
+
+
+**/dist/
+
+
+*.tsbuildinfo
+
+documentation/
+documentation.zip
