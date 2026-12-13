@@ -18,6 +18,10 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
+      AUTHELIA_INTERNAL_URL: http://authelia:9091
+      LLDAP_URL: http://lldap:17170
+      LLDAP_SERVICE_USER: nexodocs-service
+      LLDAP_SERVICE_PASSWORD: ${LLDAP_SERVICE_PASSWORD}
     volumes:
       - /mnt/hdd/media/documentation:/documentation:ro
     networks:

@@ -1,3 +1,4 @@
+
 <nav class="navbar">
     <div class="navbar-left">
         <a routerLink="/" class="navbar-title">
@@ -7,19 +8,32 @@
 
     <div class="navbar-actions">
         @if (!loading()) {
-          @if (username()) {
-          <div class="profile-container">
-                <span class="profile-name">{{ username() }}</span>
+            @if (user(); as currentUser) {
+                <div class="profile-container">
+                    @if (currentUser.avatarUrl) {
+                        <img
+                            class="profile-avatar"
+                            [src]="currentUser.avatarUrl"
+                            [alt]="currentUser.displayName ?? 'User profile'"
+                        />
+                    } @else {
+                        <div
+                            class="profile-placeholder"
+                            aria-label="User profile">
+                        </div>
+                    }
 
-                <div class="profile-placeholder"
-                     aria-label="User profile">
-                    <!-- Profielfoto komt later -->
+                    <span class="profile-name">
+                        {{ currentUser.displayName ?? currentUser.username }}
+                    </span>
                 </div>
-            </div>
-          } @else {
-            <a href="https://auth.nexovault.cc" class="sign-in">Sign in</a>
-          }
+            } @else {
+                <a href="https://auth.nexovault.cc" class="sign-in">
+                    Sign in
+                </a>
+            }
         }
+
         <button
             type="button"
             class="theme-toggle"
@@ -37,10 +51,8 @@
                              M17.65 6.35l1.42-1.42"/>
                 </svg>
             } @else {
-            <span class="moon-icon" aria-hidden="true"></span>
+                <span class="moon-icon" aria-hidden="true"></span>
             }
-
         </button>
     </div>
-
 </nav>

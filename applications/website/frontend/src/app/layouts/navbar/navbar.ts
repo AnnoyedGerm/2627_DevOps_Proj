@@ -1,14 +1,8 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { Theme } from '../../core/services/theme';
 import { RouterLink } from '@angular/router';
+import { Theme } from '../../core/services/theme';
 import { Layout } from '../../core/services/layout';
-
-
-interface AutheliaState {
-  data?: {
-    username?: string;
-  };
-}
+import type { AuthUser } from '../../core/auth/auth.users';
 
 @Component({
   imports: [RouterLink],
@@ -16,30 +10,30 @@ interface AutheliaState {
   styleUrl: './navbar.css',
   templateUrl: './navbar.html',
 })
-export class Navbar {
-  protected readonly theme: Theme = inject(Theme);
-  protected readonly layout: Layout = inject(Layout);
+export class Navbar implements OnInit {
+  protected readonly theme = inject(Theme);
+  protected readonly layout = inject(Layout);
 
-  protected readonly username = signal<string | null>(null)
+  protected readonly user = signal<AuthUser | null>(null);
   protected readonly loading = signal(true);
 
   async ngOnInit(): Promise<void> {
     try {
-      const response = await fetch('https://auth.nexovault.cc/api/state',
-        {
-          method: 'GET',
-          credentials: 'include',
-          cache: 'no-store'
-        })
+      const response = await fetch('/api/auth/me', {
+        method: 'GET',
+        credentials: 'include',
+        cache: 'no-store',
+      });
+
       if (!response.ok) {
-        this.username.set(null);
-        return
+        throw new Error('Authentication request failed');
       }
 
-      const state: AutheliaState = await response.json();
-      this.username.set(state.data?.username ?? null);
+      const user: AuthUser = await response.json();
+
+      this.user.set(user.authenticated ? user : null);
     } catch {
-      this.username.set(null);
+      this.user.set(null);
     } finally {
       this.loading.set(false);
     }
