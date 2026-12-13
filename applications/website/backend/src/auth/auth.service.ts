@@ -65,8 +65,7 @@ export class AuthService {
       displayName: user.displayName,
       email: user.email,
       groups: user.groups.map((group) => group.displayName),
-      // We implement the protected avatar endpoint separately.
-      avatarUrl: user.avatar ? '/api/auth/avatar' : null,
+      avatarUrl: user.avatar ? 'https://info.nexovault.cc/api/auth/avatar' : null,
     };
   }
 
@@ -88,11 +87,13 @@ export class AuthService {
           'X-Forwarded-Method': 'GET',
           'X-Forwarded-Proto': 'https',
           'X-Forwarded-Host': 'info.nexovault.cc',
-          'X-Forwarded-URI': '/api/auth/me',
+          'X-Forwarded-URI': '/',
         },
         signal: AbortSignal.timeout(5000),
       });
-    } catch {
+	console.log('[DEBUG MODE] Authelia request received')
+    } catch (err){
+      console.error('[AUTH DEBUG] Fetch naar Authelia faalde:', err);
       throw new ServiceUnavailableException('Authelia unavailable');
     }
 

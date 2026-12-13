@@ -15,8 +15,9 @@ export class Navbar {
   protected readonly theme = inject(Theme);
   protected readonly layout = inject(Layout);
 
-  protected readonly _userResource = httpResource<AuthUser | null>(() =>
-    '/api/auth/me', {
+  protected readonly _userResource = httpResource<AuthUser | null>(() => (
+    {url: 'https://info.nexovault.cc/api/auth/me',
+     withCredentials: true,}), {
     defaultValue: null,
   });
   protected readonly user = computed(() => {

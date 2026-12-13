@@ -38,7 +38,7 @@ identity_providers:
         client_name: Jellyfin
         client_secret: '{{ env "JELLYFIN_OIDC_CLIENT_SECRET_HASH" }}'
         public: false
-        authorization_policy: two_factor
+        authorization_policy: one_factor
         consent_mode: pre-configured
         pre_configured_consent_duration: 3650d
         require_pkce: true
@@ -58,7 +58,7 @@ identity_providers:
         client_name: filex
         client_secret: '{{ env "FILEX_OIDC_CLIENT_SECRET_HASH" }}'
         public: false
-        authorization_policy: two_factor
+        authorization_policy: one_factor
         consent_mode: pre-configured
         pre_configured_consent_duration: 3650d
         redirect_uris:
@@ -82,14 +82,13 @@ access_control:
       policy: one_factor
 
     - domain: info.nexovault.cc
-#      resources:
-#        - ^/api/docs([/?].*)?$
+      resources:
+        - ^/api/docs([/?].*)?$
       policy: one_factor
 
-#    - domain: info.nexovaul.cc
-#      resources:
-#        - ^/api/auth/(me|avatar)$
-#      policy: bypass
+    - domain: info.nexovault.cc
+      policy: one_factor
+
 session:
   cookies:
     - domain: nexovault.cc
